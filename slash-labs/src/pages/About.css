@@ -1,0 +1,516 @@
+/* About Container */
+.about-container {
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+/* Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* About Hero Section */
+.about-hero {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  padding: 60px 0 50px;
+  text-align: center;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.about-badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #4caf50;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.about-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.about-title .highlight {
+  color: #4caf50;
+  position: relative;
+}
+
+.about-description {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto 25px;
+  line-height: 1.6;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.about-founded {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #f0fdf4;
+  padding: 10px 20px;
+  border-radius: 50px;
+  color: #4caf50;
+  font-weight: 500;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.founded-icon {
+  font-size: 1rem;
+}
+
+/* Vision & Mission Section */
+.vision-mission-section {
+  padding: 70px 0;
+  background: #ffffff;
+}
+
+.vision-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.vision-card,
+.mission-card {
+  background: #f8f9fa;
+  padding: 40px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  border: 1px solid #eaeaea;
+}
+
+.vision-card:hover,
+.mission-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border-color: #4caf50;
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  color: #4caf50;
+  margin-bottom: 20px;
+}
+
+.vision-card h2,
+.mission-card h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.vision-card p,
+.mission-card p {
+  color: #666;
+  line-height: 1.6;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.mission-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.mission-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  color: #555;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.mission-list li svg {
+  color: #4caf50;
+  font-size: 0.9rem;
+}
+
+.mission-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Focus Areas Section */
+.focus-areas-section {
+  padding: 70px 0;
+  background: #f8f9fa;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #4caf50;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 14px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.section-title .highlight {
+  color: #4caf50;
+  position: relative;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.focus-card {
+  background: #ffffff;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  border: 1px solid #eaeaea;
+}
+
+.focus-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  border-color: #4caf50;
+}
+
+.focus-icon {
+  font-size: 2.5rem;
+  color: #4caf50;
+  margin-bottom: 20px;
+}
+
+.focus-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.focus-card p {
+  color: #666;
+  line-height: 1.5;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* Location Section */
+.location-section {
+  padding: 70px 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.location-card {
+  text-align: center;
+  color: white;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.location-icon {
+  font-size: 3rem;
+  color: #4caf50;
+  margin-bottom: 20px;
+}
+
+.location-card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.location-card h2 .highlight {
+  color: #4caf50;
+}
+
+.location-card p {
+  font-size: 1rem;
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.location-features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(76, 175, 80, 0.1);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  color: #4caf50;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 60px 0;
+  background: #ffffff;
+}
+
+.cta-card {
+  text-align: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  padding: 50px;
+  border-radius: 24px;
+  border: 1px solid #eaeaea;
+}
+
+.cta-card h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #1a1a1a;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.cta-card p {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 25px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.cta-button {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.cta-button:hover {
+  background: #2e7d32;
+  transform: translateY(-3px);
+  gap: 15px;
+}
+
+/* Footer Section */
+.footer-section {
+  background: #0f0f0f;
+  color: #999;
+  padding: 50px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: white;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.footer-logo span {
+  color: #4caf50;
+}
+
+.footer-description {
+  line-height: 1.5;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  color: #999;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #4caf50;
+}
+
+.footer-col h4 {
+  color: white;
+  font-size: 1rem;
+  margin-bottom: 18px;
+  position: relative;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.footer-col h4::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 25px;
+  height: 2px;
+  background: #4caf50;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #999;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 0.85rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.footer-col ul li a:hover {
+  color: #4caf50;
+  padding-left: 5px;
+}
+
+.contact-info li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.contact-info li svg {
+  color: #4caf50;
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 25px;
+  border-top: 1px solid #222;
+  font-size: 0.8rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .vision-mission-grid,
+  .focus-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-title {
+    font-size: 2rem;
+  }
+  
+  .about-description {
+    font-size: 1rem;
+  }
+  
+  .vision-mission-grid,
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .vision-card,
+  .mission-card {
+    padding: 30px;
+  }
+  
+  .vision-card h2,
+  .mission-card h2 {
+    font-size: 1.5rem;
+  }
+  
+  .location-card h2 {
+    font-size: 1.5rem;
+  }
+  
+  .location-features {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cta-card {
+    padding: 30px 20px;
+  }
+  
+  .cta-card h2 {
+    font-size: 1.5rem;
+  }
+  
+  .footer-grid {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+  
+  .about-title {
+    font-size: 1.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .focus-card {
+    padding: 25px 20px;
+  }
+}
