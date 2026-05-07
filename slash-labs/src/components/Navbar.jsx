@@ -1,16 +1,42 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FaFacebook, FaYoutube, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './Navbar.css';
+import defaultLogo from '../assets/logo.png'; // Fixed path - go up one level to src, then into assets
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [logoUrl, setLogoUrl] = useState(defaultLogo); // Start with default logo
   const navigate = useNavigate();
   const location = useLocation();
   
   // Get current path (remove the leading slash)
   const currentPath = location.pathname.replace('/', '') || 'home';
+
+  // Load custom logo from localStorage if exists
+  useEffect(() => {
+    const savedLogo = localStorage.getItem('slashlabs_logo');
+    if (savedLogo) {
+      setLogoUrl(savedLogo);
+    }
+    
+    // Listen for logo updates from admin panel
+    const handleLogoUpdate = () => {
+      const updatedLogo = localStorage.getItem('slashlabs_logo');
+      if (updatedLogo) {
+        setLogoUrl(updatedLogo);
+      } else {
+        setLogoUrl(defaultLogo);
+      }
+    };
+    
+    window.addEventListener('logoUpdated', handleLogoUpdate);
+    
+    return () => {
+      window.removeEventListener('logoUpdated', handleLogoUpdate);
+    };
+  }, []);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -26,7 +52,7 @@ const Navbar = () => {
     window.scrollTo(0, 0);
   };
 
-  const navItems = ['home', 'about', 'service', 'products','careers', 'contact'];
+  const navItems = ['home', 'about', 'service', 'products', 'careers', 'contact'];
   
   const displayNames = {
     home: 'Home',
@@ -40,9 +66,13 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        {/* Left Side - Company Name (Click to go home) */}
+        {/* Left Side - Logo (Click to go home) */}
         <div className="nav-logo" onClick={() => handleTabClick('home')} style={{ cursor: 'pointer' }}>
-          <h1>SlashLabs</h1>
+          <img 
+            src={logoUrl}  // Use the state variable, not hardcoded path
+            alt="SlashLabs Logo" 
+            className="navbar-logo-img"
+          />
         </div>
 
         {/* Right Side - Social Icons + Toggle Button */}

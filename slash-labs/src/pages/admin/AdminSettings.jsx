@@ -3,7 +3,8 @@ import {
   FaSave, FaUser, FaLock, FaEnvelope, FaBell, 
   FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaYoutube,
   FaSpinner, FaCheckCircle, FaExclamationTriangle, FaEye,
-  FaEyeSlash, FaKey, FaPhone, FaMapMarkerAlt, FaGlobe
+  FaEyeSlash, FaKey, FaPhone, FaMapMarkerAlt, FaGlobe,
+  FaUpload, FaTrash, FaImage  // Added new icons for logo
 } from 'react-icons/fa';
 import './AdminSettings.css';
 
@@ -14,6 +15,13 @@ const AdminSettings = () => {
   const [error, setError] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  // Logo Management State
+  const [logoData, setLogoData] = useState({
+    logoPreview: localStorage.getItem('slashlabs_logo') || null,
+    logoFile: null
+  });
+  const [uploadingLogo, setUploadingLogo] = useState(false);
 
   // Profile Settings
   const [profileData, setProfileData] = useState({
@@ -56,6 +64,80 @@ const AdminSettings = () => {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json'
     };
+  };
+
+  // Handle Logo Change
+  const handleLogoChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      // Check file type
+      if (!file.type.match('image.*')) {
+        setError('Please select an image file (PNG, JPG, JPEG)');
+        return;
+      }
+      
+      // Check file size (max 2MB)
+      if (file.size > 2 * 1024 * 1024) {
+        setError('File size must be less than 2MB');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setLogoData({
+          logoPreview: reader.result,
+          logoFile: file
+        });
+        setSuccess(null);
+        setError(null);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Handle Logo Upload
+  const handleLogoUpload = async () => {
+    if (!logoData.logoFile) {
+      setError('Please select a logo image first');
+      return;
+    }
+    
+    setUploadingLogo(true);
+    setError(null);
+    setSuccess(null);
+    
+    try {
+      // Save to localStorage
+      localStorage.setItem('slashlabs_logo', logoData.logoPreview);
+      
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      setSuccess('Logo updated successfully!');
+      
+      // Dispatch event to notify Navbar
+      window.dispatchEvent(new Event('logoUpdated'));
+      
+      setTimeout(() => setSuccess(null), 3000);
+    } catch (err) {
+      setError('Failed to upload logo');
+    } finally {
+      setUploadingLogo(false);
+    }
+  };
+
+  // Handle Remove Logo
+  const handleRemoveLogo = () => {
+    if (window.confirm('Are you sure you want to remove the custom logo? The default logo will be restored.')) {
+      localStorage.removeItem('slashlabs_logo');
+      setLogoData({
+        logoPreview: null,
+        logoFile: null
+      });
+      setSuccess('Logo removed successfully. Default logo restored.');
+      window.dispatchEvent(new Event('logoUpdated'));
+      setTimeout(() => setSuccess(null), 3000);
+    }
   };
 
   // Handle Profile Update
@@ -155,6 +237,7 @@ const AdminSettings = () => {
 
   const tabs = [
     { id: 'profile', label: 'Profile', icon: <FaUser /> },
+    { id: 'logo', label: 'Logo', icon: <FaImage /> },  // Added Logo tab
     { id: 'password', label: 'Password', icon: <FaLock /> },
     { id: 'social', label: 'Social Media', icon: <FaGlobe /> },
     { id: 'notifications', label: 'Notifications', icon: <FaBell /> }
@@ -165,7 +248,7 @@ const AdminSettings = () => {
       {/* Header */}
       <div className="settings-header">
         <h1>Settings</h1>
-        <p>Manage your account, social media, and notification preferences</p>
+        <p>Manage your account, logo, social media, and notification preferences</p>
       </div>
 
       {/* Success/Error Messages */}
@@ -281,6 +364,100 @@ const AdminSettings = () => {
                 </button>
               </div>
             </form>
+          )}
+
+          {/* Logo Settings */}
+          {activeTab === 'logo' && (
+            <div className="settings-section">
+              <h2>Company Logo Settings</h2>
+              <p className="form-description">Upload and manage your company logo</p>
+              
+              <div className="logo-settings-container">
+                {/* Current Logo Preview */}
+                <div className="logo-preview-section">
+                  <h3>Current Logo</h3>
+                  <div className="logo-preview-box">
+                    {logoData.logoPreview ? (
+                      <img 
+                        src={logoData.logoPreview} 
+                        alt="Current Logo" 
+                        className="logo-preview-img"
+                      />
+                    ) : (
+                      <div className="logo-placeholder">
+                        <FaImage size={50} />
+                        <p>No custom logo uploaded</p>
+                        <small>Showing default "SlashLabs" text logo</small>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                
+                {/* Upload New Logo */}
+                <div className="logo-upload-section">
+                  <h3>Upload New Logo</h3>
+                  <div className="logo-upload-area">
+                    <input
+                      type="file"
+                      id="logo-upload"
+                      accept="image/png,image/jpeg,image/jpg,image/svg+xml"
+                      onChange={handleLogoChange}
+                      style={{ display: 'none' }}
+                    />
+                    <label htmlFor="logo-upload" className="logo-upload-label">
+                      <FaUpload />
+                      Choose Image
+                    </label>
+                    <p className="upload-hint">PNG, JPG, or SVG up to 2MB</p>
+                  </div>
+                  
+                  {logoData.logoPreview && logoData.logoFile && (
+                    <div className="logo-preview-new">
+                      <h4>New Logo Preview:</h4>
+                      <img 
+                        src={logoData.logoPreview} 
+                        alt="New Logo Preview" 
+                        className="logo-preview-img-new"
+                      />
+                    </div>
+                  )}
+                  
+                  <div className="logo-actions">
+                    <button 
+                      className="btn-save" 
+                      onClick={handleLogoUpload} 
+                      disabled={uploadingLogo || !logoData.logoFile}
+                    >
+                      {uploadingLogo ? <FaSpinner className="spin" /> : <FaUpload />}
+                      {uploadingLogo ? 'Uploading...' : 'Upload Logo'}
+                    </button>
+                    
+                    {logoData.logoPreview && (
+                      <button 
+                        className="btn-danger" 
+                        onClick={handleRemoveLogo}
+                      >
+                        <FaTrash />
+                        Remove Logo
+                      </button>
+                    )}
+                  </div>
+                </div>
+                
+                {/* Logo Guidelines */}
+                <div className="logo-guidelines">
+                  <h4>📌 Logo Guidelines:</h4>
+                  <ul>
+                    <li>Recommended size: 200x60 pixels or similar proportions</li>
+                    <li>Supported formats: PNG, JPG, JPEG, SVG</li>
+                    <li>Maximum file size: 2MB</li>
+                    <li>For best results, use a transparent background PNG</li>
+                    <li>The logo will appear in the navigation bar across all pages</li>
+                    <li>Changes are applied immediately without page refresh</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           )}
 
           {/* Password Settings */}

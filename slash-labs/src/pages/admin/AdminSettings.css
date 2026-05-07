@@ -334,7 +334,236 @@ input:checked + .toggle-slider:before {
   color: #0f172a;
   margin-bottom: 8px;
 }
+/* Logo Settings Styles - Add to AdminSettings.css */
 
+.logo-settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.logo-preview-section,
+.logo-upload-section {
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border-radius: 12px;
+}
+
+.logo-preview-section h3,
+.logo-upload-section h3 {
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.logo-preview-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: white;
+  border: 2px dashed #ddd;
+  border-radius: 12px;
+  margin-top: 0.5rem;
+  min-height: 150px;
+}
+
+.logo-preview-img {
+  max-width: 200px;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+.logo-placeholder {
+  text-align: center;
+  color: #999;
+}
+
+.logo-placeholder svg {
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+.logo-placeholder p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #666;
+}
+
+.logo-placeholder small {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.logo-upload-area {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.logo-upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #4caf50;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border: none;
+  font-size: 1rem;
+}
+
+.logo-upload-label:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.upload-hint {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.logo-preview-new {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+.logo-preview-new h4 {
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.logo-preview-img-new {
+  max-width: 200px;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+.logo-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  justify-content: center;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.logo-guidelines {
+  padding: 1.25rem;
+  background: #e3f2fd;
+  border-radius: 12px;
+  border-left: 4px solid #2196f3;
+}
+
+.logo-guidelines h4 {
+  color: #1976d2;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.logo-guidelines ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.logo-guidelines li {
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Animation for spin */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive Design for Logo Settings */
+@media screen and (max-width: 768px) {
+  .logo-preview-box {
+    padding: 1rem;
+    min-height: 120px;
+  }
+  
+  .logo-preview-img,
+  .logo-preview-img-new {
+    max-width: 150px;
+    max-height: 60px;
+  }
+  
+  .logo-actions {
+    flex-direction: column;
+  }
+  
+  .btn-save,
+  .btn-danger {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .logo-guidelines ul {
+    padding-left: 1rem;
+  }
+  
+  .logo-guidelines li {
+    font-size: 0.85rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .logo-preview-section,
+  .logo-upload-section {
+    padding: 1rem;
+  }
+  
+  .logo-preview-img,
+  .logo-preview-img-new {
+    max-width: 120px;
+    max-height: 50px;
+  }
+  
+  .logo-upload-label {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
 /* Animations */
 @keyframes spin {
   to { transform: rotate(360deg); }
