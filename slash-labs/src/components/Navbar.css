@@ -1,422 +1,461 @@
-.navbar {
-  background: #ffffff;
-  border-bottom: 1px solid #eaeaea;
-  position: sticky;
+/* ==========================================================================
+   SLASH LABS - TIMES NEW ROMAN & DEEP FOREST INTEGRATED THEME
+   ========================================================================== */
+
+/* Apply Times New Roman explicitly across all navbar typography */
+.navbar-fixed-wrapper,
+.nav-custom-link,
+.nav-login-link,
+.btn-neon-capsule,
+.category-card-title,
+.category-card-desc,
+.card-accent-tag {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.navbar-fixed-wrapper {
+  position: fixed;
   top: 0;
-  z-index: 1000;
+  left: 0;
+  width: 100%;
+  z-index: 1050;
+  /* Balanced translucent deep green backdrop matching your UI build card */
+  background-color: rgba(14, 31, 25, 0.88) !important; 
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
 }
 
-.nav-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.artboard-navbar {
+  background: transparent !important;
 }
 
-/* Left Side - Company Name */
-.nav-logo h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 0;
-  color: #4caf50;
-  letter-spacing: 1px;
-  font-family: 'Times New Roman', Times, serif;
-}
-
-/* Right Side Container */
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-/* Social Icons */
-.social-icons {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.social-icons a {
-  color: #4caf50;
-  font-size: 1.2rem;
-  transition: color 0.3s ease;
+.logo-brand {
   text-decoration: none;
 }
 
-.social-icons a:hover {
-  color: #9aea9d;
+/* Link Aesthetics - High Visibility Text on Deep Green */
+.nav-custom-link {
+  color: rgba(255, 255, 255, 0.7) !important; /* Soft white/silver default text */
+  font-weight: 500;
+  font-size: 1.05rem; /* Marginally scaled up for serif visibility */
+  padding: 0.5rem 1rem !important;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
 }
 
-/* Toggle Button */
-.nav-toggle {
-  display: block;
-  background: none;
-  border: none;
+.dropdown-trigger-wrapper {
+  display: inline-block;
   cursor: pointer;
-  font-size: 1.5rem;
-  color: #333;
-  transition: color 0.3s ease;
-  padding: 0;
-  line-height: 1;
+}
+/* ==========================================================================
+   SLASH LABS - WHITE DROPDOWN SYSTEM WITH CARD INTERACTIONS
+   ========================================================================== */
+
+/* Apply Times New Roman explicitly across all navbar typography */
+.navbar-fixed-wrapper,
+.nav-custom-link,
+.nav-login-link,
+.btn-neon-capsule,
+.category-card-title,
+.category-card-desc,
+.card-accent-tag {
+  font-family: 'Times New Roman', Times, serif !important;
 }
 
-.nav-toggle:hover {
-  color: #4caf50;
-}
-
-/* Mobile Menu - Hidden by default */
-.mobile-menu {
+.navbar-fixed-wrapper {
   position: fixed;
   top: 0;
-  right: -100%;
-  width: 280px;
-  height: 100vh;
-  background: #ffffff;
-  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
-  transition: right 0.3s ease;
-  padding: 60px 1.5rem 2rem;
-  z-index: 999;
-}
-
-.mobile-menu.active {
-  right: 0;
-}
-
-/* Close Button inside menu */
-.menu-close-btn {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 1.8rem;
-  cursor: pointer;
-  color: #666;
-  transition: color 0.3s ease;
-  padding: 5px;
-  line-height: 1;
-}
-
-.menu-close-btn:hover {
-  color: #ff4444;
-}
-
-/* Mobile Menu Items */
-.mobile-nav-items {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  margin-top: 20px;
-}
-
-.mobile-nav-items li {
-  margin-bottom: 0.5rem;
-}
-
-/* Mobile Nav Link - with background color for active */
-.mobile-nav-link {
-  background: none;
-  border: none;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: #333;
-  cursor: pointer;
-  padding: 12px 16px;
+  left: 0;
   width: 100%;
-  text-align: left;
+  z-index: 1050;
+  /* Keeps the top header bar dark-forest translucent matching your landing page */
+  background-color: rgba(14, 31, 25, 0.88) !important; 
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: all 0.3s ease;
-  border-radius: 8px;
 }
 
-.mobile-nav-link:hover {
-  background: #e8f5e9;
-  color: #4caf50;
+.artboard-navbar {
+  background: transparent !important;
 }
 
-/* Active link styles - Background color + Text color */
-.mobile-nav-link.active {
-  background: #4caf50;
-  color: #ffffff;
-}
-
-.mobile-nav-link.active:hover {
-  background: #43a047;
-  color: #ffffff;
-}
-
-/* Responsive - for very small screens */
-@media screen and (max-width: 480px) {
-  .nav-container {
-    padding: 0.8rem 1rem;
-  }
-  
-  .nav-logo h1 {
-    font-size: 1.2rem;
-  }
-  
-  .social-icons {
-    gap: 0.7rem;
-  }
-  
-  .social-icons a {
-    font-size: 1rem;
-  }
-  
-  .nav-toggle {
-    font-size: 1.3rem;
-  }
-  
-  .mobile-menu {
-    width: 260px;
-    padding: 60px 1.2rem 2rem;
-  }
-  
-  .mobile-nav-link {
-    font-size: 1rem;
-    padding: 10px 14px;
-  }
-}
-.navbar {
-  background: #ffffff;
-  border-bottom: 1px solid #eaeaea;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-
-.nav-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* Left Side - Logo Styles */
-.nav-logo {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  line-height: 0; /* Removes extra spacing around image */
-}
-
-/* Logo Image Styles - Proper Alignment */
-.navbar-logo-img {
-  height: 45px;
-  width: auto;
-  max-width: 200px;
-  object-fit: contain;
-  display: block;
-  vertical-align: middle;
-}
-
-/* Company Name Text (fallback when no logo) */
-.nav-logo h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 0;
-  color: #4caf50;
-  letter-spacing: 1px;
-  font-family: 'Times New Roman', Times, serif;
-  line-height: 1.2;
-}
-
-/* Right Side Container */
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-/* Social Icons */
-.social-icons {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.social-icons a {
-  color: #4caf50;
-  font-size: 1.2rem;
-  transition: color 0.3s ease;
+.logo-brand {
   text-decoration: none;
-  display: flex;
-  align-items: center;
-  line-height: 1;
 }
 
-.social-icons a:hover {
-  color: #9aea9d;
-}
-
-/* Toggle Button */
-.nav-toggle {
-  display: block;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1.5rem;
-  color: #333;
-  transition: color 0.3s ease;
-  padding: 0;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-}
-
-.nav-toggle:hover {
-  color: #4caf50;
-}
-
-/* Mobile Menu - Hidden by default */
-.mobile-menu {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 280px;
-  height: 100vh;
-  background: #ffffff;
-  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
-  transition: right 0.3s ease;
-  padding: 60px 1.5rem 2rem;
-  z-index: 999;
-}
-
-.mobile-menu.active {
-  right: 0;
-}
-
-/* Close Button inside menu */
-.menu-close-btn {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 1.8rem;
-  cursor: pointer;
-  color: #666;
-  transition: color 0.3s ease;
-  padding: 5px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-}
-
-.menu-close-btn:hover {
-  color: #ff4444;
-}
-
-/* Mobile Menu Items */
-.mobile-nav-items {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  margin-top: 20px;
-}
-
-.mobile-nav-items li {
-  margin-bottom: 0.5rem;
-}
-
-/* Mobile Nav Link - with background color for active */
-.mobile-nav-link {
-  background: none;
-  border: none;
-  font-size: 1.1rem;
+/* Link Aesthetics - Header Links stay light for dark theme header visibility */
+.nav-custom-link {
+  color: rgba(255, 255, 255, 0.75) !important;
   font-weight: 500;
-  color: #333;
-  cursor: pointer;
-  padding: 12px 16px;
-  width: 100%;
-  text-align: left;
-  transition: all 0.3s ease;
-  border-radius: 8px;
-  display: flex;
+  font-size: 1.05rem; 
+  padding: 0.5rem 1rem !important;
+  transition: color 0.2s ease;
+  display: inline-flex;
   align-items: center;
 }
 
-.mobile-nav-link:hover {
-  background: #e8f5e9;
-  color: #4caf50;
+.dropdown-trigger-wrapper {
+  display: inline-block;
+  cursor: pointer;
 }
 
-/* Active link styles - Background color + Text color */
-.mobile-nav-link.active {
-  background: #4caf50;
-  color: #ffffff;
+.clickable-trigger {
+  user-select: none;
 }
 
-.mobile-nav-link.active:hover {
-  background: #43a047;
-  color: #ffffff;
+.nav-custom-link:hover, 
+.nav-custom-link.active {
+  color: #BFFF00 !important; /* Brand Lime Green on active hover states */
 }
 
-/* Admin Link Styles */
-.mobile-admin-link {
-  margin-top: 20px;
-  padding-top: 10px;
-  border-top: 1px solid #eaeaea;
+/* Dropdown Indicators */
+.dropdown-chevron-icon {
+  font-size: 0.8rem;
+  margin-left: 6px;
+  display: inline-block;
+  transition: transform 0.2s ease;
+  color: rgba(255, 255, 255, 0.5);
+}
+.dropdown-chevron-icon.rotated {
+  transform: rotate(180deg);
+  color: #BFFF00;
 }
 
-.admin-link {
-  color: #ff5722 !important;
+.nav-login-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: color 0.2s ease;
+}
+.nav-login-link:hover {
+  color: #BFFF00;
 }
 
-.admin-link:hover {
-  background: #fff3e0 !important;
-  color: #ff5722 !important;
+/* Neon Lime Capsule Action Button */
+.btn-neon-capsule {
+  background-color: #BFFF00 !important;
+  color: #000000 !important;
+  border: none !important;
+  border-radius: 100px !important;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.55rem 1.4rem !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-/* Responsive - for very small screens */
-@media screen and (max-width: 480px) {
-  .nav-container {
-    padding: 0.8rem 1rem;
+.btn-neon-capsule:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(191, 255, 0, 0.4);
+}
+
+/* ==========================================================================
+   ─── CLIENT REQUESTED DROPDOWN: WHITE BACKGROUND PANELS ───
+   ========================================================================== */
+.mega-dropdown-panel-shelf {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #FFFFFF !important; /* CRITICAL: Changes panel shelf background to pure white */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              visibility 0.25s ease;
+  padding: 28px 0 36px 0;
+  z-index: -1; 
+}
+
+.mega-dropdown-panel-shelf.panel-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Category Grid Structure resembling Diginova Service Cards */
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 5px;
+}
+
+/* Diginova-Inspired White Base Content Card Component */
+.category-studio-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08); /* Clean modern stroke border layout */
+  border-radius: 14px;
+  padding: 24px;
+  text-decoration: none !important;
+  display: block;
+  transition: all 0.25s ease;
+}
+
+/* Dynamic Hover Action: Card turns brand dark-gray with bright text elements */
+.category-studio-card:hover {
+  background: #111111 !important; /* Background switches color instantly on hover */
+  border-color: #111111;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Base Card Content Colors */
+.category-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1D1D1F; /* Dark dark tone by default */
+  margin: 0 0 8px 0;
+  transition: color 0.2s ease;
+}
+
+.category-card-desc {
+  font-size: 0.9rem;
+  color: #6E6E73; /* Muted slate text gray by default */
+  line-height: 1.5;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+/* Hover Translation Triggers: Flips Text to clean White/Silver when card is focused */
+.category-studio-card:hover .category-card-title {
+  color: #FFFFFF !important;
+}
+
+.category-studio-card:hover .category-card-desc {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Accent Labels Inside Cards */
+.card-accent-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  transition: all 0.2s ease;
+}
+
+/* Customized tag behavior overrides */
+.lime-tag   { background-color: rgba(191, 255, 0, 0.15); color: #7CB305; }
+.blue-tag   { background-color: #E3F2FD; color: #0D47A1; }
+.purple-tag { background-color: #F3E5F5; color: #4A148C; }
+.orange-tag { background-color: #FFF3E0; color: #E65100; }
+.dark-tag   { background-color: #F5F5F7; color: #1D1D1F; }
+
+/* Keep badge visible and high contrast inside the dark hover card stack */
+.category-studio-card:hover .card-accent-tag {
+  background-color: #BFFF00 !important; /* Highlights to full neon-lime on card hover */
+  color: #000000 !important;
+}
+
+/* Mobile Responsive Overrides */
+@media (max-width: 991.98px) {
+  .category-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
-  
-  .navbar-logo-img {
-    height: 35px;
-    max-width: 150px;
+  .mega-dropdown-panel-shelf {
+    position: relative;
+    top: 0;
+    box-shadow: none;
+    border-bottom: none;
+    padding: 10px 0;
+    background: #F5F5F7 !important; /* Clean light gray mobile menu shelf background */
+    display: none;
   }
-  
-  .nav-logo h1 {
-    font-size: 1.2rem;
-  }
-  
-  .social-icons {
-    gap: 0.7rem;
-  }
-  
-  .social-icons a {
-    font-size: 1rem;
-  }
-  
-  .nav-toggle {
-    font-size: 1.3rem;
-  }
-  
-  .mobile-menu {
-    width: 260px;
-    padding: 60px 1.2rem 2rem;
-  }
-  
-  .mobile-nav-link {
-    font-size: 1rem;
-    padding: 10px 14px;
+  .mega-dropdown-panel-shelf.panel-open {
+    display: block;
   }
 }
 
-/* Tablet Styles */
-@media screen and (min-width: 481px) and (max-width: 768px) {
-  .navbar-logo-img {
-    height: 40px;
+.clickable-trigger {
+  user-select: none;
+}
+
+.nav-custom-link:hover, 
+.nav-custom-link.active {
+  color: #CCFF00 !important; /* Changes text to the custom Neon Lime on focus/hover */
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.2);
+}
+
+/* Dropdown Indicators */
+.dropdown-chevron-icon {
+  font-size: 0.8rem;
+  margin-left: 6px;
+  display: inline-block;
+  transition: transform 0.2s ease;
+  color: rgba(255, 255, 255, 0.5);
+}
+.dropdown-chevron-icon.rotated {
+  transform: rotate(180deg);
+  color: #CCFF00;
+}
+
+.nav-login-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: color 0.2s ease;
+}
+.nav-login-link:hover {
+  color: #CCFF00;
+}
+
+/* Neon Lime Capsule Action Button */
+.btn-neon-capsule {
+  background-color: #CCFF00 !important; /* Neon lime background */
+  color: #000000 !important;             /* Pitch black text for sharp contrast */
+  border: none !important;
+  border-radius: 100px !important;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.55rem 1.4rem !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.btn-neon-capsule:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(204, 255, 0, 0.4);
+  color: #000000 !important;
+}
+
+.arrow-vector {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   ─── THEME INTEGRATED MEGA-PANEL DROPDOWN SYSTEM ───
+   ========================================================================== */
+.mega-dropdown-panel-shelf {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  /* Slightly deeper dark tint layer for layering distinction */
+  background-color: rgba(10, 22, 18, 0.96); 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              visibility 0.25s ease;
+  padding: 28px 0 36px 0;
+  z-index: -1; 
+}
+
+.mega-dropdown-panel-shelf.panel-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Category Grid Component Structure */
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 5px;
+}
+
+/* Card Structures matching your workspace reference tiles */
+.category-studio-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 22px;
+  text-decoration: none !important;
+  display: block;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.category-studio-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(204, 255, 0, 0.3); /* Lights up edge slightly with lime */
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Accent Labels Inside Cards */
+.card-accent-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+/* Customized tag color definitions */
+.lime-tag   { background-color: #CCFF00; color: #000000; }
+.blue-tag   { background-color: #0D47A1; color: #FFFFFF; }
+.purple-tag { background-color: #4A148C; color: #FFFFFF; }
+.orange-tag { background-color: #E65100; color: #FFFFFF; }
+.dark-tag   { background-color: #FFFFFF; color: #000000; }
+
+.category-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+}
+
+.category-card-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65); /* High legibility silver gray descriptive font */
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Mobile Responsive Toggles */
+@media (max-width: 991.98px) {
+  .category-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
-  
-  .nav-container {
-    padding: 0.9rem 1.5rem;
+  .mega-dropdown-panel-shelf {
+    position: relative;
+    top: 0;
+    box-shadow: none;
+    border-bottom: none;
+    padding: 10px 0;
+    background: transparent;
+    display: none;
+  }
+  .mega-dropdown-panel-shelf.panel-open {
+    display: block;
+  }
+  .category-studio-card {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .custom-toggler {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 6px;
+    border-radius: 6px;
+  }
+  .custom-toggler .navbar-toggler-icon {
+    filter: invert(1); /* Keeps hamburger white on mobile viewports */
   }
 }

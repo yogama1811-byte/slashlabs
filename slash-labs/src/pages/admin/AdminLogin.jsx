@@ -50,8 +50,8 @@ const AdminLogin = () => {
                 </button>
                 <div className="login-header">
                     <FaCrown className="login-icon" />
-                    <h1>Slash Labs Admin</h1>
-                    <p>Login to access dashboard</p>
+                    <h1>Login</h1>
+                    <p>Enter your credentials to continue</p>
                 </div>
                 <form onSubmit={handleSubmit}>
                     <div className="input-group">
@@ -76,7 +76,7 @@ const AdminLogin = () => {
                     </div>
                     {error && <div className="error-msg">{error}</div>}
                     <button type="submit" disabled={loading}>
-                        {loading ? 'Logging in...' : 'Login to Dashboard'}
+                        {loading ? 'Logging in...' : 'Login'}
                     </button>
                 </form>
                 <div className="login-footer">

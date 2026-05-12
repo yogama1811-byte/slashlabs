@@ -1,57 +1,34 @@
 import React from 'react';
-import { FaArrowRight, FaCheckCircle, FaLightbulb, FaUsers, FaGlobe, FaMobileAlt, FaLaptopCode, FaCloudUploadAlt, FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaCalendarAlt, FaEye, FaBullseye, FaCode, FaShieldAlt } from 'react-icons/fa';
+import { 
+  FaArrowRight, FaCheckCircle, FaLightbulb, FaUsers, FaGlobe, FaMobileAlt, 
+  FaLaptopCode, FaCloudUploadAlt, FaEnvelope, FaPhone, FaMapMarkerAlt, 
+  FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaCalendarAlt, FaEye, 
+  FaBullseye, FaCode, FaShieldAlt, FaRocket, FaAward, FaTrophy 
+} from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import './About.css';
 
 const About = () => {
   const navigate = useNavigate();
   
-  // Navigation functions
-  const redirectToHome = () => {
-    navigate('/home');
-    window.scrollTo(0, 0);
-  };
+  const redirectToHome = () => { navigate('/home'); window.scrollTo(0, 0); };
+  const redirectToAbout = () => { navigate('/about'); window.scrollTo(0, 0); };
+  const redirectToServices = () => { navigate('/service'); window.scrollTo(0, 0); };
+  const redirectToProducts = () => { navigate('/products'); window.scrollTo(0, 0); };
+  const redirectToContact = () => { navigate('/contact'); window.scrollTo(0, 0); };
 
-  const redirectToAbout = () => {
-    navigate('/about');
-    window.scrollTo(0, 0);
-  };
-
-  const redirectToServices = () => {
-    navigate('/service');
-    window.scrollTo(0, 0);
-  };
-
-  const redirectToProducts = () => {
-    navigate('/products');
-    window.scrollTo(0, 0);
-  };
-
-  const redirectToContact = () => {
-    navigate('/contact');
-    window.scrollTo(0, 0);
-  };
-
-  // Focus Areas Data
-  const focusAreas = [
-    {
-      icon: <FaLightbulb />,
-      title: "Innovation & Collaboration",
-      description: "Encouraging innovation, collaboration, and continuous learning in everything we do"
-    },
-    {
-      icon: <FaShieldAlt />,
-      title: "Quality Assurance",
-      description: "End-to-end project delivery with strong quality assurance and attention to detail"
-    },
-    {
-      icon: <FaGlobe />,
-      title: "Global Expertise",
-      description: "Deep local expertise with a global perspective on technical best practices"
-    }
+  const milestones = [
+    { year: "2024", title: "The Beginning", desc: "Slash Labs was founded in Sivakasi with a vision to bridge the rural-urban tech gap." },
+    { year: "2024", title: "First Major Project", desc: "Successfully delivered InsightIQ, setting the standard for our research portals." },
+    { year: "2025", title: "Team Expansion", desc: "Grew our core team of developers to handle enterprise-grade SAP and Java projects." }
   ];
 
-  // Services List
+  const focusAreas = [
+    { icon: <FaLightbulb />, title: "Innovation & Collaboration", description: "Encouraging innovation, collaboration, and continuous learning in everything we do" },
+    { icon: <FaShieldAlt />, title: "Quality Assurance", description: "End-to-end project delivery with strong quality assurance and attention to detail" },
+    { icon: <FaGlobe />, title: "Global Expertise", description: "Deep local expertise with a global perspective on technical best practices" }
+  ];
+
   const services = [
     "Scalable web and mobile applications using open-source frameworks",
     "Custom SAP ABAP development and seamless system integration",
@@ -83,40 +60,47 @@ const About = () => {
       <section className="vision-mission-section">
         <div className="container">
           <div className="vision-mission-grid">
-            {/* Vision Card */}
             <div className="vision-card">
-              <div className="card-icon">
-                <FaEye />
-              </div>
+              <div className="card-icon"><FaEye /></div>
               <h2>Our Vision</h2>
               <p>
                 To bring rural tech talents to the global technology stage, empowering them to create 
-                impactful solutions while delivering innovative SAP and open-source solutions that drive 
-                operational efficiency, seamless digital integration, and measurable business value worldwide.
+                impactful solutions while delivering innovative SAP and open-source solutions.
               </p>
             </div>
 
-            {/* Mission Card */}
             <div className="mission-card">
-              <div className="card-icon">
-                <FaBullseye />
-              </div>
+              <div className="card-icon"><FaBullseye /></div>
               <h2>Our Mission</h2>
-              <p>
-                To harness deep technical expertise and creative problem-solving to deliver high-performance IT solutions.
-              </p>
+              <p>To harness deep technical expertise and creative problem-solving to deliver high-performance IT solutions.</p>
               <ul className="mission-list">
                 {services.map((service, index) => (
-                  <li key={index}>
-                    <FaCheckCircle /> {service}
-                  </li>
+                  <li key={index}><FaCheckCircle /> {service}</li>
                 ))}
               </ul>
-              <p className="mission-footer">
-                We are committed to nurturing rural tech talent, fostering innovation, and enabling organizations 
-                to achieve sustainable growth, digital coherence, and transformative business outcomes.
-              </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Journey/Timeline Section (New Content) */}
+      <section className="journey-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-badge">Our History</span>
+            <h2 className="section-title">The <span className="highlight">Journey</span> So Far</h2>
+          </div>
+          <div className="timeline">
+            {milestones.map((item, index) => (
+              <div className="timeline-item" key={index}>
+                <div className="timeline-dot"></div>
+                <div className="timeline-content">
+                  <span className="timeline-year">{item.year}</span>
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -145,24 +129,13 @@ const About = () => {
       <section className="location-section">
         <div className="container">
           <div className="location-card">
-            <div className="location-icon">
-              <FaMapMarkerAlt />
-            </div>
+            <div className="location-icon"><FaMapMarkerAlt /></div>
             <h2>Proudly Based in <span className="highlight">Sivakasi, Tamil Nadu</span></h2>
-            <p>
-              We combine deep local expertise with a global perspective on technical best practices, 
-              serving as the technical backbone for businesses worldwide.
-            </p>
+            <p>Serving as the technical backbone for businesses worldwide with local talent and global standards.</p>
             <div className="location-features">
-              <div className="feature">
-                <FaGlobe /> Global Perspective
-              </div>
-              <div className="feature">
-                <FaLaptopCode /> Technical Excellence
-              </div>
-              <div className="feature">
-                <FaUsers /> Local Talent
-              </div>
+              <div className="feature"><FaGlobe /> Global Perspective</div>
+              <div className="feature"><FaLaptopCode /> Technical Excellence</div>
+              <div className="feature"><FaUsers /> Local Talent</div>
             </div>
           </div>
         </div>
@@ -185,56 +158,36 @@ const About = () => {
       <footer className="footer-section">
         <div className="container">
           <div className="footer-grid">
-            {/* Company Info */}
             <div className="footer-col">
               <h3 className="footer-logo">Slash<span>Labs</span></h3>
-              <p className="footer-description">
-                Building premium websites, apps, and custom software for startups and enterprises.
-              </p>
+              <p className="footer-description">Building premium websites, apps, and custom software for startups and enterprises.</p>
               <div className="footer-social">
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><FaFacebook /></a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><FaTwitter /></a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><FaLinkedin /></a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><FaInstagram /></a>
+                <a href="#"><FaFacebook /></a>
+                <a href="#"><FaTwitter /></a>
+                <a href="#"><FaLinkedin /></a>
+                <a href="#"><FaInstagram /></a>
               </div>
             </div>
 
-            {/* Quick Links */}
             <div className="footer-col">
               <h4>Quick Links</h4>
               <ul>
                 <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToHome(); }}>Home</a></li>
                 <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToAbout(); }}>About Us</a></li>
                 <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToServices(); }}>Services</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToProducts(); }}>Products</a></li>
                 <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToContact(); }}>Contact</a></li>
               </ul>
             </div>
 
-            {/* Services */}
-            <div className="footer-col">
-              <h4>Our Services</h4>
-              <ul>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToServices(); }}>Web Development</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToServices(); }}>App Development</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToServices(); }}>AI Solutions</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToServices(); }}>Cloud Services</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); redirectToServices(); }}>SEO & Growth</a></li>
-              </ul>
-            </div>
-
-            {/* Contact Info */}
             <div className="footer-col">
               <h4>Contact Info</h4>
               <ul className="contact-info">
                 <li><FaEnvelope /> <span>hello@slashlabs.com</span></li>
                 <li><FaPhone /> <span>+91 98765 43210</span></li>
-                <li><FaMapMarkerAlt /> <span>Sivakasi, Tamil Nadu, India</span></li>
+                <li><FaMapMarkerAlt /> <span>Sivakasi, TN, India</span></li>
               </ul>
             </div>
           </div>
-
-          {/* Copyright */}
           <div className="footer-bottom">
             <p>&copy; 2024 Slash Labs. All rights reserved.</p>
           </div>

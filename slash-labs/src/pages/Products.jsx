@@ -3,7 +3,7 @@ import {
   FaArrowRight, FaCheckCircle, FaMobileAlt, FaLaptopCode, FaCloudUploadAlt, 
   FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebook, FaTwitter, FaLinkedin, FaInstagram,
   FaChartLine, FaUsers, FaShoppingCart, FaBuilding, FaCalendarAlt, FaStar, FaTrophy,
-  FaHeadset
+  FaHeadset, FaLock, FaShieldAlt, FaFileContract, FaGlobe, FaCheck, FaRocket 
 } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
@@ -47,7 +47,6 @@ const Products = () => {
     const fetchProducts = async () => {
       try {
         const data = await api.getProducts();
-        console.log('Fetched products:', data);
         setProducts(data);
       } catch (error) {
         console.error('Error fetching products:', error);
@@ -62,28 +61,32 @@ const Products = () => {
     setVisibleProducts(prev => prev + 3);
   };
 
-  // Helper function to safely get features array
+  // Roadmap Data
+  const roadmapSteps = [
+    { period: "Q3 2026", goal: "AI Integration", desc: "Implementing predictive analytics across all ERP and CRM modules." },
+    { period: "Q4 2026", goal: "Global Expansion", desc: "Launching localized versions for European and Asian markets." },
+    { period: "Q1 2027", goal: "Blockchain Security", desc: "Enhancing data integrity with decentralized ledger technology." }
+  ];
+
+  // Security Features Data
+  const securityFeatures = [
+    { icon: <FaLock />, title: "End-to-End Encryption", desc: "Your data is encrypted at rest and in transit using industry-standard AES-256." },
+    { icon: <FaShieldAlt />, title: "Compliance Ready", desc: "Our products are designed to help you stay compliant with GDPR and local regulations." },
+    { icon: <FaFileContract />, title: "SLA Guaranteed", desc: "We provide 99.9% uptime guarantees backed by legal service level agreements." }
+  ];
+
   const getFeaturesArray = (features) => {
     if (!features) return [];
     if (Array.isArray(features)) return features;
-
     if (typeof features === 'string') {
       try {
         const parsed = JSON.parse(features);
         if (Array.isArray(parsed)) return parsed;
-        if (parsed && typeof parsed === 'object') {
-          return Object.values(parsed).filter(value => typeof value === 'string' || typeof value === 'number');
-        }
       } catch (e) {
         console.error('Error parsing features:', e);
       }
       return [];
     }
-
-    if (typeof features === 'object' && features !== null) {
-      return Object.values(features).filter(value => typeof value === 'string' || typeof value === 'number');
-    }
-
     return [];
   };
 
@@ -127,6 +130,7 @@ const Products = () => {
 
   return (
     <div className="products-container">
+      {/* Hero Section */}
       <section className="products-hero">
         <div className="container">
           <div className="products-hero-content">
@@ -140,6 +144,7 @@ const Products = () => {
         </div>
       </section>
 
+      {/* Category Filter */}
       <section className="categories-section">
         <div className="container">
           <div className="categories-wrapper">
@@ -156,6 +161,7 @@ const Products = () => {
         </div>
       </section>
 
+      {/* Product Grid Section */}
       <section className="products-grid-section">
         <div className="container">
           {displayedProducts.length === 0 ? (
@@ -167,7 +173,7 @@ const Products = () => {
               <div className="products-grid">
                 {displayedProducts.map((product) => (
                   <div className="product-card" key={product.id}>
-                    <div className="product-card-header" style={{ background: `linear-gradient(135deg, #667eea 0%, #764ba2 100%)` }}>
+                    <div className="product-card-header" style={{ background: `linear-gradient(135deg, #4caf50 0%, #2e7d32 100%)` }}>
                       <div className="product-icon">
                         {getProductIcon(product)}
                       </div>
@@ -209,12 +215,84 @@ const Products = () => {
         </div>
       </section>
 
+      {/* SECTION 1: Product Roadmap */}
+      <section className="roadmap-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-badge">Future Ready</span>
+            <h2 className="section-title">Our Product <span className="highlight">Roadmap</span></h2>
+            <p className="section-subtitle">We are constantly innovating to keep you ahead of the curve.</p>
+          </div>
+          <div className="roadmap-timeline">
+            {roadmapSteps.map((step, index) => (
+              <div className="roadmap-item" key={index}>
+                <div className="roadmap-dot"></div>
+                <h4 className="roadmap-period">{step.period}</h4>
+                <h3>{step.goal}</h3>
+                <p>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: Global Impact */}
+      <section className="impact-section">
+        <div className="container">
+          <div className="impact-wrapper">
+            <div className="impact-content">
+              <span className="section-badge">Our Reach</span>
+              <h2 className="section-title">Powering Businesses <span className="highlight">Worldwide</span></h2>
+              <p className="impact-text">
+                From local startups to enterprise partners across the globe, 
+                our products are designed to bridge the gap between complexity and efficiency.
+              </p>
+              <div className="impact-stats">
+                <div className="impact-stat-item">
+                  <FaGlobe />
+                  <span>15+ Countries</span>
+                </div>
+                <div className="impact-stat-item">
+                  <FaCheck />
+                  <span>99.9% Uptime</span>
+                </div>
+              </div>
+            </div>
+            <div className="impact-visual">
+               <div className="impact-circle">
+                  <FaRocket className="floating-icon" />
+               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: Security & Trust */}
+      <section className="security-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-badge">Privacy First</span>
+            <h2 className="section-title">Enterprise <span className="highlight">Security</span></h2>
+            <p className="section-subtitle">We prioritize the protection of your sensitive business information.</p>
+          </div>
+          <div className="security-grid">
+            {securityFeatures.map((feature, index) => (
+              <div className="security-item" key={index}>
+                <div className="sec-icon">{feature.icon}</div>
+                <h3>{feature.title}</h3>
+                <p>{feature.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
       <section className="why-products-section">
         <div className="container">
           <div className="section-header">
             <span className="section-badge">Why Choose Us</span>
             <h2 className="section-title">Why Our <span className="highlight">Products</span></h2>
-            <p className="section-subtitle">Built with quality, backed by support</p>
           </div>
           <div className="why-products-grid">
             <div className="why-card">
@@ -241,23 +319,21 @@ const Products = () => {
         </div>
       </section>
 
+      {/* Pricing Section */}
       <section className="pricing-section">
         <div className="container">
           <div className="section-header">
             <span className="section-badge">Pricing Plans</span>
             <h2 className="section-title">Choose the <span className="highlight">Right Plan</span></h2>
-            <p className="section-subtitle">Flexible pricing options for businesses of all sizes</p>
           </div>
           <div className="pricing-grid">
             <div className="pricing-card">
               <h3>Starter</h3>
               <div className="price">$29<span>/month</span></div>
-              <p>Perfect for small businesses</p>
               <ul>
                 <li><FaCheckCircle /> Up to 10 users</li>
                 <li><FaCheckCircle /> 50GB storage</li>
                 <li><FaCheckCircle /> Basic support</li>
-                <li><FaCheckCircle /> Core features</li>
               </ul>
               <button className="pricing-btn" onClick={redirectToContact}>Get Started</button>
             </div>
@@ -265,24 +341,20 @@ const Products = () => {
               <div className="popular-badge">Most Popular</div>
               <h3>Professional</h3>
               <div className="price">$99<span>/month</span></div>
-              <p>Best for growing companies</p>
               <ul>
                 <li><FaCheckCircle /> Up to 50 users</li>
                 <li><FaCheckCircle /> 500GB storage</li>
                 <li><FaCheckCircle /> Priority support</li>
-                <li><FaCheckCircle /> All features + API</li>
               </ul>
               <button className="pricing-btn" onClick={redirectToContact}>Get Started</button>
             </div>
             <div className="pricing-card">
               <h3>Enterprise</h3>
               <div className="price">Custom</div>
-              <p>For large organizations</p>
               <ul>
                 <li><FaCheckCircle /> Unlimited users</li>
-                <li><FaCheckCircle /> Unlimited storage</li>
-                <li><FaCheckCircle /> 24/7 dedicated support</li>
-                <li><FaCheckCircle /> Custom development</li>
+                <li><FaCheckCircle /> 24/7 support</li>
+                <li><FaCheckCircle /> Custom dev</li>
               </ul>
               <button className="pricing-btn" onClick={redirectToContact}>Contact Us</button>
             </div>
@@ -290,6 +362,7 @@ const Products = () => {
         </div>
       </section>
 
+      {/* CTA Section */}
       <section className="products-cta-section">
         <div className="container">
           <div className="products-cta-card">
@@ -302,6 +375,7 @@ const Products = () => {
         </div>
       </section>
 
+      {/* Footer Section */}
       <footer className="products-footer-section">
         <div className="container">
           <div className="footer-grid">
@@ -355,6 +429,7 @@ const Products = () => {
           </div>
         </div>
       </footer>
+
     </div>
   );
 };

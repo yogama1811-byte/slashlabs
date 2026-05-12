@@ -514,3 +514,97 @@
     padding: 25px 20px;
   }
 }
+/* --- New Additions --- */
+
+/* Stats Section */
+.stats-section {
+  padding: 40px 0;
+  background: #ffffff;
+  margin-top: -30px; /* Slight overlap with hero for design */
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.stat-item h3 {
+  font-size: 2.5rem;
+  color: #4caf50;
+  margin-bottom: 5px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.stat-item p {
+  color: #666;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+/* Journey/Timeline Section */
+.journey-section {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 40px auto 0;
+  padding-left: 30px;
+  border-left: 2px dashed #4caf50;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -41px;
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  background: #4caf50;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.timeline-content {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #eaeaea;
+}
+
+.timeline-year {
+  display: inline-block;
+  color: #4caf50;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.timeline-content h4 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+}
+
+/* Responsive adjustments for new sections */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  
+  .timeline {
+    margin-left: 20px;
+  }
+}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   FaArrowRight, FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebook, FaTwitter, FaLinkedin, FaInstagram,
-  FaClock, FaGlobe, FaUser, FaComment, FaPaperPlane, FaCheckCircle
+  FaClock, FaGlobe, FaUser, FaComment, FaPaperPlane, FaCheckCircle,FaRocket, FaUsers, FaLaptopCode
 } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import './Contact.css';
@@ -286,6 +286,77 @@ const Contact = () => {
           </div>
         </div>
       </section>
+
+      {/* NEW SECTION: Support Channels */}
+<section className="support-channels">
+  <div className="container">
+    <div className="section-header">
+      <span className="section-badge">Help Center</span>
+      <h2 className="section-title">Other Ways to <span className="highlight">Connect</span></h2>
+      <p className="section-subtitle">We offer specialized support depending on your specific needs.</p>
+    </div>
+    <div className="channels-grid">
+      <div className="channel-card">
+        <div className="channel-icon"><FaRocket /></div>
+        <h3>Technical Support</h3>
+        <p>Already a client? Get help with technical issues or bug reports.</p>
+        <button className="channel-btn">Open Ticket</button>
+      </div>
+      <div className="channel-card">
+        <div className="channel-icon"><FaUsers /></div>
+        <h3>Partnership</h3>
+        <p>Interested in collaborating or becoming a referral partner?</p>
+        <button className="channel-btn">Partner With Us</button>
+      </div>
+      <div className="channel-card">
+        <div className="channel-icon"><FaLaptopCode /></div>
+        <h3>Careers</h3>
+        <p>Want to join our team? Check out our current openings in Sivakasi.</p>
+        <button className="channel-btn">View Jobs</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* NEW SECTION: Department Directory */}
+<section className="department-section">
+  <div className="container">
+    <div className="dept-wrapper">
+      <div className="dept-info">
+        <h2>Department <span className="highlight">Directory</span></h2>
+        <p>Reach out directly to the experts who can help you the fastest.</p>
+      </div>
+      <div className="dept-table-container">
+        <table className="dept-table">
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Response Time</th>
+              <th>Direct Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sales & Inquiry</td>
+              <td>&lt; 2 Hours</td>
+              <td>sales@slashlabs.com</td>
+            </tr>
+            <tr>
+              <td>Billing & Finance</td>
+              <td>&lt; 24 Hours</td>
+              <td>accounts@slashlabs.com</td>
+            </tr>
+            <tr>
+              <td>Media & Press</td>
+              <td>&lt; 48 Hours</td>
+              <td>press@slashlabs.com</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* FAQ Section */}
       <section className="faq-section">
