@@ -1,0 +1,597 @@
+/* ============================================ */
+/* ABOUT PAGE STYLES - PROFESSIONAL LIGHT THEME */
+/* TIMES NEW ROMAN FONT FAMILY */
+/* ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.about-container,
+.about-container * {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.about-container {
+  background: #F8F9FA;
+  color: #1A1A1A;
+  overflow-x: hidden;
+}
+
+/* ============================================ */
+/* HERO SECTION */
+/* ============================================ */
+
+.about-hero {
+  position: relative;
+  padding: 120px 0 80px;
+  background: linear-gradient(135deg, #0a120e 0%, #0d1b15 100%);
+  text-align: center;
+}
+
+.about-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.about-badge {
+  display: inline-block;
+  background: rgba(191, 255, 0, 0.15);
+  border: 1px solid rgba(191, 255, 0, 0.3);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #BFFF00;
+  margin-bottom: 24px;
+}
+
+.about-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.about-title .highlight {
+  color: #BFFF00;
+}
+
+.about-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+.about-founded {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  color: #BFFF00;
+}
+
+.founded-icon {
+  font-size: 1rem;
+}
+
+/* ============================================ */
+/* SECTION HEADERS */
+/* ============================================ */
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-badge {
+  display: inline-block;
+  background: rgba(139, 191, 0, 0.1);
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #8bbf00;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 12px;
+}
+
+.section-title .highlight {
+  color: #8bbf00;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: #666666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ============================================ */
+/* VISION & MISSION SECTION */
+/* ============================================ */
+
+.vision-mission-section {
+  padding: 80px 0;
+  background: #FFFFFF;
+}
+
+.vision-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.vision-card,
+.mission-card {
+  background: #F8F9FA;
+  border: 1px solid #EEEEEE;
+  border-radius: 20px;
+  padding: 40px;
+  transition: all 0.3s ease;
+}
+
+.vision-card:hover,
+.mission-card:hover {
+  transform: translateY(-5px);
+  border-color: #BFFF00;
+  box-shadow: 0 15px 35px rgba(139, 191, 0, 0.08);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  color: #8bbf00;
+  margin-bottom: 20px;
+}
+
+.vision-card h2,
+.mission-card h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #1A1A1A;
+}
+
+.vision-card p,
+.mission-card p {
+  font-size: 0.95rem;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.mission-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.mission-list li {
+  font-size: 0.85rem;
+  color: #555555;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mission-list li svg {
+  color: #8bbf00;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* ============================================ */
+/* STATS SECTION */
+/* ============================================ */
+
+.stats-section {
+  padding: 60px 0;
+  background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 30px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(139, 191, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #BFFF00;
+  box-shadow: 0 10px 25px rgba(139, 191, 0, 0.1);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  color: #8bbf00;
+  margin-bottom: 15px;
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #666666;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================ */
+/* JOURNEY / TIMELINE SECTION */
+/* ============================================ */
+
+.journey-section {
+  padding: 80px 0;
+  background: #FFFFFF;
+}
+
+.timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  padding-left: 30px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #BFFF00 0%, #8bbf00 100%);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -30px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  background: #BFFF00;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 2px #8bbf00;
+}
+
+.timeline-content {
+  background: #F8F9FA;
+  border: 1px solid #EEEEEE;
+  border-radius: 16px;
+  padding: 20px 25px;
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateX(5px);
+  border-color: #BFFF00;
+  box-shadow: 0 5px 15px rgba(139, 191, 0, 0.08);
+}
+
+.timeline-year {
+  display: inline-block;
+  background: rgba(139, 191, 0, 0.15);
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #8bbf00;
+  margin-bottom: 10px;
+}
+
+.timeline-content h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.timeline-content p {
+  font-size: 0.85rem;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* ============================================ */
+/* FOCUS AREAS SECTION */
+/* ============================================ */
+
+.focus-areas-section {
+  padding: 80px 0;
+  background: #F8F9FA;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.focus-card {
+  background: #FFFFFF;
+  border: 1px solid #EEEEEE;
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.focus-card:hover {
+  transform: translateY(-5px);
+  border-color: #BFFF00;
+  box-shadow: 0 15px 35px rgba(139, 191, 0, 0.08);
+}
+
+.focus-icon {
+  font-size: 2.2rem;
+  color: #8bbf00;
+  width: 70px;
+  height: 70px;
+  line-height: 70px;
+  background: rgba(139, 191, 0, 0.08);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.focus-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 12px;
+}
+
+.focus-card p {
+  font-size: 0.85rem;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* ============================================ */
+/* LOCATION SECTION */
+/* ============================================ */
+
+.location-section {
+  padding: 80px 0;
+  background: #FFFFFF;
+}
+
+.location-card {
+  background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%);
+  border: 1px solid #EEEEEE;
+  border-radius: 24px;
+  padding: 50px;
+  text-align: center;
+}
+
+.location-icon {
+  font-size: 2.5rem;
+  color: #8bbf00;
+  margin-bottom: 20px;
+}
+
+.location-card h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 16px;
+}
+
+.location-card h2 .highlight {
+  color: #8bbf00;
+}
+
+.location-card p {
+  font-size: 0.95rem;
+  color: #666666;
+  max-width: 500px;
+  margin: 0 auto 30px;
+}
+
+.location-features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #555555;
+  background: #F8F9FA;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid #EEEEEE;
+}
+
+.feature svg {
+  color: #8bbf00;
+}
+
+/* ============================================ */
+/* CTA SECTION */
+/* ============================================ */
+
+.cta-section {
+  padding: 80px 0;
+  background: #BFFF00;
+}
+
+.cta-card {
+  text-align: center;
+}
+
+.cta-card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #1A1A1A;
+}
+
+.cta-card p {
+  font-size: 1rem;
+  color: #333333;
+  margin-bottom: 32px;
+}
+
+.cta-button {
+  background: #1A1A1A;
+  color: #FFFFFF;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  background: #333333;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  gap: 15px;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN */
+/* ============================================ */
+
+@media (max-width: 991px) {
+  .about-title {
+    font-size: 2.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .vision-mission-grid,
+  .stats-grid,
+  .focus-grid,
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 100px 0 60px;
+  }
+  
+  .about-title {
+    font-size: 2rem;
+  }
+  
+  .about-description {
+    font-size: 0.95rem;
+  }
+  
+  .vision-mission-section,
+  .journey-section,
+  .focus-areas-section,
+  .location-section,
+  .cta-section {
+    padding: 50px 0;
+  }
+  
+  .vision-mission-grid,
+  .stats-grid,
+  .focus-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .location-card {
+    padding: 30px;
+  }
+  
+  .location-card h2 {
+    font-size: 1.4rem;
+  }
+  
+  .location-features {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .timeline {
+    padding-left: 20px;
+  }
+  
+  .timeline::before {
+    left: 8px;
+  }
+  
+  .timeline-dot {
+    left: -22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-title {
+    font-size: 1.6rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .vision-card,
+  .mission-card,
+  .focus-card,
+  .stat-card {
+    padding: 24px;
+  }
+  
+  .cta-card h2 {
+    font-size: 1.4rem;
+  }
+  
+  .cta-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,852 @@
+/* ============================================ */
+/* CONTACT PAGE STYLES - PROFESSIONAL LIGHT THEME */
+/* TIMES NEW ROMAN FONT FAMILY */
+/* ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.contact-container,
+.contact-container * {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.contact-container {
+  background: #F8F9FA;
+  color: #1A1A1A;
+  overflow-x: hidden;
+}
+
+/* ============================================ */
+/* HERO SECTION */
+/* ============================================ */
+
+.contact-hero {
+  position: relative;
+  padding: 120px 0 80px;
+  background: linear-gradient(135deg, #0a120e 0%, #0d1b15 100%);
+  text-align: center;
+}
+
+.contact-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.contact-badge {
+  display: inline-block;
+  background: rgba(191, 255, 0, 0.15);
+  border: 1px solid rgba(191, 255, 0, 0.3);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #BFFF00;
+  margin-bottom: 24px;
+}
+
+.contact-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.contact-title .highlight {
+  color: #BFFF00;
+}
+
+.contact-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ============================================ */
+/* SECTION HEADERS */
+/* ============================================ */
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-badge {
+  display: inline-block;
+  background: rgba(139, 191, 0, 0.1);
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #8bbf00;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 12px;
+}
+
+.section-title .highlight {
+  color: #8bbf00;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: #666666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ============================================ */
+/* STATS SECTION */
+/* ============================================ */
+
+.stats-section {
+  padding: 60px 0;
+  background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 30px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(139, 191, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #BFFF00;
+  box-shadow: 0 10px 25px rgba(139, 191, 0, 0.1);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  color: #8bbf00;
+  margin-bottom: 15px;
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+/* ============================================ */
+/* CONTACT INFO SECTION */
+/* ============================================ */
+
+.contact-info-section {
+  padding: 80px 0;
+  background: #FFFFFF;
+}
+
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.contact-info-card {
+  background: #F8F9FA;
+  border: 1px solid #EEEEEE;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.contact-info-card:hover {
+  transform: translateY(-5px);
+  border-color: #BFFF00;
+  box-shadow: 0 15px 35px rgba(139, 191, 0, 0.08);
+}
+
+.contact-info-icon {
+  font-size: 2.2rem;
+  color: #8bbf00;
+  margin-bottom: 20px;
+}
+
+.contact-info-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #1A1A1A;
+}
+
+.contact-info-card p {
+  font-size: 0.85rem;
+  color: #666666;
+  margin-bottom: 6px;
+}
+
+.contact-info-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #8bbf00;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: gap 0.3s ease;
+}
+
+.contact-info-link:hover {
+  gap: 12px;
+  color: #6a9e00;
+}
+
+/* ============================================ */
+/* CONTACT FORM & MAP SECTION */
+/* ============================================ */
+
+.contact-form-section {
+  padding: 80px 0;
+  background: #F8F9FA;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* Form Box */
+.contact-form-box {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+  border: 1px solid #EEEEEE;
+}
+
+.form-header {
+  margin-bottom: 30px;
+}
+
+.form-badge {
+  display: inline-block;
+  background: rgba(139, 191, 0, 0.1);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #8bbf00;
+  margin-bottom: 12px;
+}
+
+.form-header h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #1A1A1A;
+}
+
+.form-header h2 .highlight {
+  color: #8bbf00;
+}
+
+.form-header p {
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-icon {
+  position: absolute;
+  left: 15px;
+  color: #8bbf00;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 15px 14px 45px;
+  border: 1px solid #DDDDDD;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  background: #F8F9FA;
+}
+
+.form-group textarea {
+  padding-left: 45px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #8bbf00;
+  box-shadow: 0 0 0 3px rgba(139, 191, 0, 0.1);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.submit-btn {
+  background: #BFFF00;
+  color: #1A1A1A;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(191, 255, 0, 0.3);
+  gap: 15px;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Map Box */
+.contact-map-box {
+  background: #FFFFFF;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+  border: 1px solid #EEEEEE;
+}
+
+.map-header {
+  padding: 20px 24px;
+  background: #F8F9FA;
+  border-bottom: 1px solid #EEEEEE;
+}
+
+.map-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.map-header p {
+  font-size: 0.8rem;
+  color: #666666;
+  margin-top: 4px;
+}
+
+.map-container {
+  height: 250px;
+  width: 100%;
+}
+
+.map-contact-info {
+  padding: 20px 24px;
+  background: #F8F9FA;
+  border-top: 1px solid #EEEEEE;
+}
+
+.map-contact-info p {
+  font-size: 0.85rem;
+  color: #555555;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.map-contact-info p svg {
+  color: #8bbf00;
+}
+
+/* ============================================ */
+/* SUPPORT CHANNELS SECTION */
+/* ============================================ */
+
+.support-channels {
+  padding: 80px 0;
+  background: #FFFFFF;
+}
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.channel-card {
+  background: #F8F9FA;
+  border: 1px solid #EEEEEE;
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.channel-card:hover {
+  transform: translateY(-5px);
+  border-color: #BFFF00;
+  box-shadow: 0 15px 35px rgba(139, 191, 0, 0.08);
+}
+
+.channel-icon {
+  font-size: 2.5rem;
+  color: #8bbf00;
+  margin-bottom: 20px;
+}
+
+.channel-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #1A1A1A;
+}
+
+.channel-card p {
+  font-size: 0.85rem;
+  color: #666666;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.channel-btn {
+  background: transparent;
+  border: 1px solid #DDDDDD;
+  color: #8bbf00;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.channel-btn:hover {
+  background: #BFFF00;
+  color: #1A1A1A;
+  border-color: #BFFF00;
+}
+
+/* ============================================ */
+/* DEPARTMENT DIRECTORY SECTION */
+/* ============================================ */
+
+.department-section {
+  padding: 80px 0;
+  background: #F8F9FA;
+}
+
+.dept-wrapper {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 40px;
+  border: 1px solid #EEEEEE;
+}
+
+.dept-info {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.dept-info h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #1A1A1A;
+}
+
+.dept-info h2 .highlight {
+  color: #8bbf00;
+}
+
+.dept-info p {
+  font-size: 0.9rem;
+  color: #666666;
+}
+
+.dept-table-container {
+  overflow-x: auto;
+}
+
+.dept-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dept-table th,
+.dept-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #EEEEEE;
+}
+
+.dept-table th {
+  font-weight: 700;
+  color: #1A1A1A;
+  background: #F8F9FA;
+}
+
+.dept-table td {
+  color: #555555;
+  font-size: 0.9rem;
+}
+
+.dept-table tr:hover {
+  background: #F8F9FA;
+}
+
+/* ============================================ */
+/* FAQ SECTION */
+/* ============================================ */
+
+.faq-section {
+  padding: 80px 0;
+  background: #FFFFFF;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.faq-item {
+  background: #F8F9FA;
+  border: 1px solid #EEEEEE;
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  transform: translateX(5px);
+  border-color: #BFFF00;
+  box-shadow: 0 5px 15px rgba(139, 191, 0, 0.08);
+}
+
+.faq-item h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #1A1A1A;
+}
+
+.faq-item p {
+  font-size: 0.85rem;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* ============================================ */
+/* CTA SECTION */
+/* ============================================ */
+
+.cta-section {
+  padding: 80px 0;
+  background: #BFFF00;
+}
+
+.cta-card {
+  text-align: center;
+}
+
+.cta-card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #1A1A1A;
+}
+
+.cta-card p {
+  font-size: 1rem;
+  color: #333333;
+  margin-bottom: 32px;
+}
+
+.cta-button {
+  background: #1A1A1A;
+  color: #FFFFFF;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  background: #333333;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  gap: 15px;
+}
+
+/* ============================================ */
+/* FOOTER SECTION */
+/* ============================================ */
+
+.footer-section {
+  background: #1A1A1A;
+  color: #FFFFFF;
+  padding: 60px 0 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.footer-logo span {
+  color: #BFFF00;
+}
+
+.footer-description {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-social a {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #BFFF00;
+}
+
+.footer-col h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #FFFFFF;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.footer-col ul li a:hover {
+  color: #BFFF00;
+}
+
+.contact-info li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.contact-info li svg {
+  color: #BFFF00;
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN */
+/* ============================================ */
+
+@media (max-width: 1100px) {
+  .contact-info-grid,
+  .channels-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 991px) {
+  .contact-title {
+    font-size: 2.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-hero {
+    padding: 100px 0 60px;
+  }
+  
+  .contact-title {
+    font-size: 2rem;
+  }
+  
+  .contact-description {
+    font-size: 0.95rem;
+  }
+  
+  .contact-info-section,
+  .contact-form-section,
+  .support-channels,
+  .department-section,
+  .faq-section,
+  .cta-section {
+    padding: 50px 0;
+  }
+  
+  .contact-info-grid,
+  .channels-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .contact-form-box {
+    padding: 24px;
+  }
+  
+  .dept-wrapper {
+    padding: 24px;
+  }
+  
+  .dept-table th,
+  .dept-table td {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-title {
+    font-size: 1.6rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .form-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .cta-card h2 {
+    font-size: 1.4rem;
+  }
+  
+  .cta-button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .dept-table {
+    font-size: 0.8rem;
+  }
+}

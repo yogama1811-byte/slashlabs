@@ -3,12 +3,13 @@ import {
   FaArrowRight, FaCheckCircle, FaMobileAlt, FaLaptopCode, FaCloudUploadAlt, 
   FaChartLine, FaUsers, FaSpinner, FaStar, FaQuoteLeft, FaClock, 
   FaHeartbeat, FaHandshake, FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebook, 
-  FaTwitter, FaLinkedin, FaInstagram, FaRocket, FaDatabase, FaPaintBrush, FaSearch
+  FaTwitter, FaLinkedin, FaInstagram, FaRocket, FaDatabase, FaPaintBrush, FaSearch,
+  FaShieldAlt, FaGem, FaCrown
 } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
-import './NewHome.css'; // Importing your custom premium stylesheet
+import './NewHome.css';
 
-// Importing your local assets
+// Import assets
 import expertTeamImg from '../assets/expertteam.avif';
 import ontimeImg from "../assets/ontime.webp";
 import support from "../assets/Dedicated Support.webp";
@@ -20,14 +21,15 @@ const Home = () => {
   const [error, setError] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // Smooth route redirects with top-scroll resetting
-  const redirectToHome = () => { navigate('/home'); window.scrollTo(0, 0); };
+  // Navigation handlers
+  const redirectToHome = () => { navigate('/'); window.scrollTo(0, 0); };
   const redirectToAbout = () => { navigate('/about'); window.scrollTo(0, 0); };
   const redirectToServices = () => { navigate('/service'); window.scrollTo(0, 0); };
   const redirectToProducts = () => { navigate('/products'); window.scrollTo(0, 0); };
   const redirectToContact = () => { navigate('/contact'); window.scrollTo(0, 0); };
+  const redirectToCareers = () => { navigate('/careers'); window.scrollTo(0, 0); };
 
-  // Fetching products on component mount
+  // Fetch products
   useEffect(() => { 
     fetchProducts(); 
   }, []);
@@ -64,12 +66,6 @@ const Home = () => {
     return [];
   };
 
-  // Helper logic to return matching Artboard Studio variant mapping based on grid index
-  const getCardVariant = (index) => {
-    const variants = ['dark-variant', 'lime-variant', 'white-variant'];
-    return variants[index % 3];
-  };
-
   const getProductIcon = (category) => {
     const icons = {
       'CRM': <FaChartLine />, 'ERP': <FaDatabase />, 'Project Management': <FaCheckCircle />,
@@ -80,31 +76,32 @@ const Home = () => {
     return icons[category] || <FaCloudUploadAlt />;
   };
 
-  // Premium Intelligence Hero Slide Content
+  // Hero slides data
   const heroSlides = [
     {
-      title: "Unlock your brand new",
-      highlight: "digital intelligence",
-      description: "The leading enterprise platform for engineering high-performance websites, customized SAP installations, and modern scaling.",
+      title: "Transform Your Business With",
+      highlight: "Digital Excellence",
+      description: "Enterprise-grade SAP solutions, cutting-edge web development, and innovative digital strategies tailored to your success.",
       slogan: "Innovate · Create · Transform",
       bgImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop"
     },
     {
-      title: "Building modern & scaling",
-      highlight: "cloud applications",
-      description: "Harness robust web infrastructures, seamless design components, and custom tailored workflows engineered for continuous growth.",
+      title: "Scale Your Operations With",
+      highlight: "Cloud Innovation",
+      description: "Robust cloud infrastructure, scalable applications, and seamless integration for modern enterprise needs.",
       slogan: "Code · Deploy · Scale",
       bgImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop"
     },
     {
-      title: "Innovative enterprise-grade",
-      highlight: "SAP configurations",
-      description: "Connect complex operations with our custom technical and functional SAP consulting frameworks built for global industries.",
+      title: "Enterprise-Grade",
+      highlight: "SAP Solutions",
+      description: "Comprehensive technical and functional SAP consulting for global industry leaders.",
       slogan: "Dream · Build · Succeed",
       bgImage: "https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2070&auto=format&fit=crop"
     }
   ];
 
+  // Auto-rotate slides
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
@@ -112,17 +109,16 @@ const Home = () => {
     return () => clearInterval(interval);
   }, [heroSlides.length]);
 
-  // Dynamic Scrolling Navigation Logic
+  // Scroll handler
   const handleGlobalScrollDown = () => {
     const sections = [
       '.hero-premium-section',
       '.why-choose-us-section',
-      '.what-we-do-section',
+      '.services-showcase-section',
       '.core-focus-section',
-      '.exclusive-section-clean',
+      '.products-showcase-section',
       '.testimonials-section',
-      '.cta-transform-section',
-      '.glass-footer-section'
+      '.cta-transform-section'
     ];
 
     const currentScrollY = window.scrollY;
@@ -146,7 +142,7 @@ const Home = () => {
     }
   };
 
-  // Hide Scroller widget when reaching bottom footer
+  // Hide scroller at bottom
   useEffect(() => {
     const handleScrollVisibility = () => {
       const scroller = document.querySelector('.global-scroller-fixed');
@@ -163,148 +159,132 @@ const Home = () => {
     return () => window.removeEventListener('scroll', handleScrollVisibility);
   }, []);
 
-  const featuredServices = [
-    { icon: <FaLaptopCode />, title: "Web Development", description: "Modern websites and web applications using cutting-edge technologies like React, Node.js, and cloud infrastructure. Responsive, fast, and built for growth." },
-    { icon: <FaMobileAlt />, title: "App Development", description: "Native and cross-platform mobile applications for iOS and Android. Seamless user experiences designed to engage and retain your audience." }
-  ];
-
+  // Data for sections
   const whyChooseUs = [
     { icon: <FaUsers />, title: "Expert Team", description: "Skilled professionals with deep industry experience delivering solutions that exceed expectations.", image: expertTeamImg },
-    { icon: <FaClock />, title: "On-Time Delivery", description: "99% of projects delivered within deadline through efficient project management and agile workflows.", image: ontimeImg },
-    { icon: <FaHeartbeat />, title: "Dedicated Support", description: "Round-the-clock customer support and maintenance to keep your business running without interruption.", image: support },
-    { icon: <FaHandshake />, title: "Client-Focused Strategy", description: "Your success drives everything we do — personalized solutions tailored to your unique business needs.", image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2032&auto=format&fit=crop" }
-  ];
-
-  const coreFocusAreas = [
-    { number: "01", title: "Strategy & Consulting", description: "Define the right technology roadmap aligned with your business goals and market demands.", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" },
-    { number: "02", title: "Design & Prototyping", description: "Craft intuitive, beautiful interfaces through research-driven design and rapid prototyping.", image: "https://cdn.sanity.io/images/qyzm5ged/production/12417fc2344985d1b5bb4cf6ebd750fc2c4486c1-2138x1200.jpg" },
-    { number: "03", title: "Development & Testing", description: "Build robust, scalable solutions backed by rigorous quality assurance and testing.", image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop" },
-    { number: "04", title: "Deployment & Support", description: "Launch with confidence and maintain peak performance with ongoing expert support.", image: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=600&auto=format&fit=crop" }
-  ];
-
-  const testimonials = [
-    { name: "Rajesh Kumar", position: "CEO, TechSolutions", text: "Slash Labs delivered an exceptional product that transformed our operations. Their team's expertise and dedication are truly unmatched in the industry.", rating: 5 },
-    { name: "Priya Sharma", position: "Founder, GrowthX", text: "The web application they built increased our efficiency by 200%. Their attention to detail and commitment to quality is remarkable. Highly recommended!", rating: 5 },
-    { name: "Amit Patel", position: "CTO, DigitalEdge", text: "Professional, knowledgeable, and always available when we need them. The best development partner we've ever worked with — a true extension of our team.", rating: 5 }
-  ];
-
-  const defaultApplications = [
-    { title: "CRM Pro", description: "Manage customer relationships effectively with intelligent automation and real-time insights.", icon: <FaChartLine />, features: ["Contact Management", "Sales Tracking", "Analytics Dashboard"] },
-    { title: "ERP Suite", description: "Streamline your entire business operations with an integrated enterprise platform.", icon: <FaCloudUploadAlt />, features: ["Inventory Management", "HR Solutions", "Financial Planning"] },
-    { title: "ProjectHub", description: "Track projects and team productivity with powerful collaboration tools.", icon: <FaCheckCircle />, features: ["Task Assignment", "Time Tracking", "Progress Reports"] },
-    { title: "Mobile First", description: "Native iOS and Android applications built for performance and engagement.", icon: <FaMobileAlt />, features: ["User-friendly UI", "Push Notifications", "Offline Support"] }
+    { icon: <FaClock />, title: "On-Time Delivery", description: "99% of projects delivered within deadline through efficient project management.", image: ontimeImg },
+    { icon: <FaHeartbeat />, title: "Dedicated Support", description: "24/7 customer support and maintenance to keep your business running smoothly.", image: support },
+    { icon: <FaHandshake />, title: "Client-Focused Strategy", description: "Personalized solutions tailored to your unique business needs and goals.", image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2032&auto=format&fit=crop" }
   ];
 
   const services = [
     "Web Development", "App Development", "SAP Technical Consulting",
-    "Open Source Development", "Sales & Distribution", "Finance & Control", "Materials Management"
+    "Open Source Development", "Sales & Distribution", "Finance & Control", 
+    "Materials Management", "UI/UX Design", "Cloud Solutions"
+  ];
+
+  const servicesData = [
+    { icon: <FaLaptopCode />, title: "Web Development", description: "Modern, responsive websites and web applications built with cutting-edge technologies like React, Node.js, and cloud infrastructure." },
+    { icon: <FaMobileAlt />, title: "App Development", description: "Native and cross-platform mobile applications for iOS and Android with seamless user experiences." },
+    { icon: <FaDatabase />, title: "SAP Technical Consulting", description: "Enterprise-grade SAP ABAP development, system integration, and S/4HANA readiness assessments." },
+    { icon: <FaChartLine />, title: "SAP Functional Solutions", description: "Complete SD, FI/CO, and MM module implementations for streamlined business operations." }
+  ];
+
+  const coreFocusAreas = [
+    { number: "01", title: "Discovery & Strategy", description: "We analyze your requirements and create a strategic roadmap for success.", icon: <FaGem /> },
+    { number: "02", title: "Design & Prototype", description: "Create intuitive, beautiful designs and interactive prototypes.", icon: <FaPaintBrush /> },
+    { number: "03", title: "Development & Testing", description: "Build robust solutions with rigorous quality assurance.", icon: <FaCrown /> },
+    { number: "04", title: "Deployment & Support", description: "Launch successfully with ongoing maintenance and support.", icon: <FaShieldAlt /> }
+  ];
+
+  const testimonials = [
+    { name: "Rajesh Kumar", position: "CEO, TechSolutions", text: "Slash Labs delivered an exceptional product that transformed our operations. Their team's expertise and dedication are truly unmatched.", rating: 5 },
+    { name: "Priya Sharma", position: "Founder, GrowthX", text: "The web application they built increased our efficiency by 200%. Their attention to detail and commitment to quality is remarkable.", rating: 5 },
+    { name: "Amit Patel", position: "CTO, DigitalEdge", text: "Professional, knowledgeable, and always available when we need them. The best development partner we've ever worked with.", rating: 5 },
+    { name: "Priya Sharma", position: "Founder, GrowthX", text: "The web application they built increased our efficiency by 200%. Their attention to detail and commitment to quality is remarkable.", rating: 5 }
+  ];
+
+  const defaultApplications = [
+    { title: "CRM Pro", description: "Manage customer relationships effectively with intelligent automation.", icon: <FaChartLine />, features: ["Contact Management", "Sales Tracking", "Analytics Dashboard"] },
+    { title: "ERP Suite", description: "Streamline your entire business operations with an integrated platform.", icon: <FaCloudUploadAlt />, features: ["Inventory Management", "HR Solutions", "Financial Planning"] },
+    { title: "ProjectHub", description: "Track projects and team productivity with powerful collaboration tools.", icon: <FaCheckCircle />, features: ["Task Assignment", "Time Tracking", "Progress Reports"] },
+    { title: "Mobile First", description: "Native iOS and Android applications built for performance.", icon: <FaMobileAlt />, features: ["User-friendly UI", "Push Notifications", "Offline Support"] }
   ];
 
   const displayProducts = products.length > 0 ? products : defaultApplications;
 
   return (
-    <div className="home-theme-dark">
-      
-      {/* ─── MARQUEE ticker ─── */}
-      <div className="services-marquee-clean">
-        <div className="marquee-container">
-          <div className="marquee-content-clean">
-            {services.map((service, index) => (
-              <span key={index} className="marquee-item-clean">
-                {service}
-                <span className="marquee-divider" />
-              </span>
-            ))}
-            {services.map((service, index) => (
-              <span key={`dup-${index}`} className="marquee-item-clean">
-                {service}
-                <span className="marquee-divider" />
-              </span>
-            ))}
-          </div>
-        </div>
+  <>
+     {/* ─── MARQUEE - STANDALONE VERSION ─── */}
+    <div className="top-marquee">
+      <div className="top-marquee-track">
+        {services.map((service, index) => (
+          <span key={index} className="top-marquee-item">
+            {service}
+          </span>
+        ))}
+        {services.map((service, index) => (
+          <span key={`dup-${index}`} className="top-marquee-item">
+            {service}
+          </span>
+        ))}
       </div>
+    </div>
 
-      {/* ─── PREMIUM HERO SECTION ─── */}
-      <section className="hero-premium-section">
+    <div className="home-container">
+
+      {/* Hero Section */}
+      <section className="hero-section">
         {heroSlides.map((slide, index) => (
           <div
             key={index}
-            className={`hero-slide-item ${currentSlide === index ? 'active' : ''}`}
+            className={`hero-slide ${currentSlide === index ? 'active' : ''}`}
             style={{ backgroundImage: `url(${slide.bgImage})` }}
           >
-            <div className="hero-overlay-dark" />
-            <div className="container hero-inner">
-              <div className="row align-items-center g-5">
-                
-                {/* Left Side Content - Balanced Alignments */}
-                <div className="col-lg-7 text-start hero-text-block">
-                  <span className="hero-badge-professional">
-                    <span className="hero-badge-dot" />
-                    Slash Labs Enterprise
-                  </span>
-                  <h1 className="hero-massive-title mt-3">
-                    {slide.title} <span className="text-neon-glow">{slide.highlight}</span>
+            <div className="hero-overlay" />
+            <div className="container hero-content">
+              <div className="row align-items-center min-vh-100">
+                <div className="col-lg-7">
+                  <div className="hero-badge">SLASH LABS ENTERPRISE</div>
+                  <h1 className="hero-title">
+                    {slide.title} <span className="hero-highlight">{slide.highlight}</span>
                   </h1>
-                  <p className="hero-lead-desc">{slide.description}</p>
-                  
-                  <div className="hero-buttons-professional gap-3 d-flex flex-wrap mt-4">
-                    <button className="btn-neon-capsule" onClick={redirectToServices}>
-                      Explore Solutions <FaArrowRight size={14} />
+                  <p className="hero-description">{slide.description}</p>
+                  <div className="hero-buttons">
+                    <button className="btn-primary-lime" onClick={redirectToServices}>
+                      Explore Solutions <FaArrowRight />
                     </button>
-                    <button className="btn-outline-white" onClick={redirectToContact}>
+                    <button className="btn-outline-light" onClick={redirectToContact}>
                       Contact Us
                     </button>
                   </div>
                 </div>
-
-                {/* Right Side Card Mockup - High Contrast Pitch Black / Neon Minimal */}
                 <div className="col-lg-5 d-none d-lg-block">
-                  <div className="tech-card-solid-dark">
-                    <div className="card-badge-top">AI INTEGRATION ACTIVE</div>
-                    <div className="terminal-header d-flex gap-2">
-                      <span className="dot sep-red" />
-                      <span className="dot sep-yellow" />
-                      <span className="dot sep-green" />
+                  <div className="hero-card">
+                    <div className="hero-card-header">
+                      <span className="hero-card-badge">AI INTEGRATION READY</span>
                     </div>
-                    <div className="mockup-content mt-4">
-                      <p className="accent-code-line">~/slashlabs-portal $ run build</p>
-                      <p className="loading-text">⚡ Compiling Premium UI Infrastructure...</p>
-                      <p className="success-text">✔ System status: Optimized & Secure</p>
+                    <div className="hero-card-content">
+                      <div className="code-line">~/slashlabs $ deploy --production</div>
+                      <div className="code-line success">✓ System: Optimized & Secure</div>
+                      <div className="code-line accent">✓ Ready for scale</div>
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
         ))}
       </section>
 
-      {/* ─── WHY CHOOSE US (GLASS FEATURE CARDS) ─── */}
-      <section className="why-choose-us-section py-5">
+      {/* Why Choose Us Section */}
+      <section className="why-choose-us-section">
         <div className="container">
-          <div className="section-header-centered text-center mb-5">
-            <span className="section-badge-premium">BENEFITS</span>
-            <h2 className="section-title-premium">
-              Why Businesses Trust <span className="text-accent">Slash Labs</span>
-            </h2>
-            <p className="section-subtitle-premium mx-auto">
-              We combine robust technical expertise with client understanding to deliver premium software architectures.
-            </p>
+          <div className="section-header">
+            <span className="section-badge">WHY CHOOSE US</span>
+            <h2 className="section-title">Why Businesses Trust <span className="text-lime">Slash Labs</span></h2>
+            <p className="section-subtitle">We combine technical expertise with client understanding to deliver premium solutions</p>
           </div>
-          <div className="row g-4">
+          <div className="why-grid">
             {whyChooseUs.map((item, index) => (
-              <div className="col-lg-3 col-md-6" key={index}>
-                <div className="glass-feature-card">
-                  <div className="feature-img-wrapper">
-                    <img src={item.image} alt={item.title} className="feature-img" loading="lazy" />
-                  </div>
-                  <div className="feature-card-body p-4">
-                    <div className="feature-icon-box">{item.icon}</div>
-                    <h3 className="feature-title">{item.title}</h3>
-                    <p className="feature-desc">{item.description}</p>
-                  </div>
+              <div className="why-card" key={index}>
+                <div className="why-card-image">
+                  <img src={item.image} alt={item.title} />
+                </div>
+                <div className="why-card-content">
+                  <div className="why-icon">{item.icon}</div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </div>
               </div>
             ))}
@@ -312,150 +292,90 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ─── SERVICES GRID (WHAT WE DO) ─── */}
-      <section className="what-we-do-section py-5">
+      {/* Services Showcase Section */}
+      <section className="services-showcase-section">
+  <div className="container">
+    <div className="section-header">
+      <span className="section-badge">OUR SERVICES</span>
+      <h2 className="section-title">What <span className="text-lime">We Do</span></h2>
+      <p className="section-subtitle">Comprehensive solutions tailored to your business needs</p>
+    </div>
+    <div className="services-grid">
+      {servicesData?.map((service, index) => (
+        <div className="service-card" key={index}>
+          <div className="service-icon">{service.icon}</div>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+          <button className="service-link" onClick={redirectToServices}>
+            Learn More <FaArrowRight />
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+      {/* Core Focus Areas Section */}
+      <section className="core-focus-section">
         <div className="container">
-          <div className="section-header-centered text-center mb-5">
-            <span className="section-badge-premium">OUR SPECIALTIES</span>
-            <h2 className="section-title-premium">
-              Expertise & <span className="text-accent">Web Services</span>
-            </h2>
-            <p className="section-subtitle-premium mx-auto">
-              Modern engineering paradigms customized completely around your systems' parameters.
-            </p>
+          <div className="section-header">
+            <span className="section-badge">OUR PROCESS</span>
+            <h2 className="section-title">How <span className="text-lime">We Work</span></h2>
+            <p className="section-subtitle">A systematic approach to deliver excellence</p>
           </div>
-          <div className="row g-4 justify-content-center">
-            {featuredServices.map((service, index) => (
-              <div className="col-lg-5 col-md-6" key={index}>
-                <div className="glass-service-card p-5">
-                  <div className="service-icon-box">{service.icon}</div>
-                  <h3 className="service-title mt-3">{service.title}</h3>
-                  <p className="service-desc">{service.description}</p>
-                  <button className="service-learn-more-btn d-flex align-items-center gap-2 mt-4" onClick={redirectToServices}>
-                    Learn More <FaArrowRight />
-                  </button>
-                </div>
+          <div className="process-grid">
+            {coreFocusAreas.map((focus, index) => (
+              <div className="process-card" key={index}>
+                <div className="process-number">{focus.number}</div>
+                <div className="process-icon">{focus.icon}</div>
+                <h3>{focus.title}</h3>
+                <p>{focus.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── CORE FOCUS AREAS (TIMELINE PROCESS) ─── */}
-      <section className="core-focus-section py-5">
+      {/* Products Showcase Section */}
+      <section className="products-showcase-section">
         <div className="container">
-          <div className="section-header-centered text-center mb-5">
-            <span className="section-badge-premium">STRATEGY</span>
-            <h2 className="section-title-premium">
-              Core <span className="text-accent">Focus Areas</span>
-            </h2>
-            <p className="section-subtitle-premium mx-auto">
-              Our systematic approach guarantees precise technical delivery at every stage.
-            </p>
-          </div>
-
-          <div className="process-timeline-wrapper">
-            <div className="timeline-connector-line"></div>
-
-            {coreFocusAreas.map((focus, index) => {
-              const isEven = index % 2 === 0;
-              return (
-                <div className={`process-step-row ${isEven ? 'step-left' : 'step-right'}`} key={index}>
-                  
-                  {/* Process Image Column */}
-                  <div className="process-step-image-container">
-                    <div className="process-image-frame">
-                      <img src={focus.image} alt={focus.title} className="process-image" loading="lazy" />
-                    </div>
-                  </div>
-
-                  {/* Process Counter Node */}
-                  <div className="process-step-node">
-                    <span className="node-number">{focus.number}</span>
-                  </div>
-
-                  {/* Process Description Card */}
-                  <div className="process-step-content-container">
-                    <div className="process-content-card">
-                      <span className="process-step-tag">Step {focus.number}</span>
-                      <h3>{focus.title}</h3>
-                      <p>{focus.description}</p>
-                    </div>
-                  </div>
-
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── EXCLUSIVE ENTERPRISE SOLUTIONS (ARTBOARD STUDIO THEME) ─── */}
-      <section className="exclusive-section-clean py-5">
-        <div className="container">
-          <div className="section-header-centered text-center mb-5">
-            <span className="section-badge-premium">PRODUCTS</span>
-            <h2 className="section-title-premium">
-              Exclusive <span className="text-accent">Applications</span>
-            </h2>
-            <p className="section-subtitle-premium mx-auto">
-              {products.length > 0
-                ? `Analyze and build using our ${products.length} registered solutions.`
-                : 'Accelerate productivity with these elite built-in suites.'}
-            </p>
+          <div className="section-header">
+            <span className="section-badge">OUR PRODUCTS</span>
+            <h2 className="section-title">Featured <span className="text-lime">Solutions</span></h2>
+            <p className="section-subtitle">Enterprise-grade applications built for performance</p>
           </div>
 
           {loadingProducts ? (
-            <div className="products-loading text-center py-5">
-              <FaSpinner className="loading-spinner" />
-              <p className="mt-3 text-white-50">Fetching premium apps...</p>
+            <div className="loading-state">
+              <FaSpinner className="spinner" />
+              <p>Loading products...</p>
             </div>
           ) : error ? (
-            <div className="products-error text-center py-5">
-              <p className="text-danger">{error}</p>
-              <button onClick={fetchProducts} className="btn-accent-pill mt-3">Retry Request</button>
+            <div className="error-state">
+              <p>{error}</p>
+              <button onClick={fetchProducts} className="btn-primary-lime">Retry</button>
             </div>
           ) : (
-            <div className="row g-4 justify-content-center">
-              {displayProducts.map((app, index) => {
-                const features = products.length > 0 ? parseJSONArray(app.features).slice(0, 3) : app.features;
-                const title = app.name || app.title;
-                const description = app.description;
-                const icon = products.length > 0 ? getProductIcon(app.category) : app.icon;
-                
-                {/* Dynamically assign variations matching Artboard's multi-tonal theme layouts */}
-                const cardClass = getCardVariant(index);
+            <div className="products-grid">
+              {displayProducts.slice(0, 4).map((product, index) => {
+                const features = products.length > 0 ? parseJSONArray(product.features).slice(0, 3) : product.features;
+                const title = product.name || product.title;
+                const description = product.description;
+                const icon = products.length > 0 ? getProductIcon(product.category) : product.icon;
 
                 return (
-                  <div className="col-xl-3 col-lg-4 col-md-6" key={app.id || index}>
-                    <div className={`artboard-product-card ${cardClass} h-100 d-flex flex-column justify-content-between p-4`}>
-                      <div>
-                        <div className="artboard-card-upper d-flex justify-content-between align-items-start mb-4">
-                          <div className="artboard-icon-wrapper">{icon}</div>
-                          {app.isFeatured && <span className="artboard-featured-badge">Featured</span>}
-                        </div>
-                        
-                        <h3 className="artboard-title">{title}</h3>
-                        <p className="artboard-desc">{description}</p>
-                        
-                        <ul className="artboard-features-list list-unstyled mt-3">
-                          {features.map((feature, idx) => (
-                            <li key={idx} className="d-flex align-items-center gap-2 mb-2">
-                              <FaCheckCircle className="feature-check-icon" /> {feature}
-                            </li>
-                          ))}
-                          {features.length === 0 && (
-                            <li className="d-flex align-items-center gap-2 mb-2">
-                              <FaCheckCircle className="feature-check-icon" /> Premium Integration
-                            </li>
-                          )}
-                        </ul>
-                      </div>
-
-                      <button className="btn-artboard-action w-100 d-flex align-items-center justify-content-center gap-2 mt-4" onClick={redirectToProducts}>
-                        Learn More <FaArrowRight className="arrow-btn-icon" />
-                      </button>
-                    </div>
+                  <div className="product-card" key={index}>
+                    <div className="product-icon">{icon}</div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                    <ul className="product-features">
+                      {features.map((feature, idx) => (
+                        <li key={idx}><FaCheckCircle /> {feature}</li>
+                      ))}
+                    </ul>
+                    <button className="product-btn" onClick={redirectToProducts}>
+                      Learn More <FaArrowRight />
+                    </button>
                   </div>
                 );
               })}
@@ -464,63 +384,70 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ─── TESTIMONIALS SECTION ─── */}
-      <section className="testimonials-section py-5">
-        <div className="container">
-          <div className="section-header-centered text-center mb-5">
-            <span className="section-badge-premium">REVIEWS</span>
-            <h2 className="section-title-premium">
-              What Our <span className="text-accent">Clients Say</span>
-            </h2>
-            <p className="section-subtitle-premium mx-auto">
-              Read how Slash Labs delivers value directly to enterprise leaders.
-            </p>
-          </div>
-          <div className="row g-4">
-            {testimonials.map((testimonial, index) => (
-              <div className="col-lg-4 col-md-6" key={index}>
-                <div className="testimonial-card-new p-4">
-                  <FaQuoteLeft className="testimonial-quote" />
-                  <p className="testimonial-text-new">{testimonial.text}</p>
-                  <div className="testimonial-rating mb-3">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <FaStar key={i} className="star-icon" />
-                    ))}
-                  </div>
-                  <h4 className="testimonial-name">{testimonial.name}</h4>
-                  <p className="testimonial-position">{testimonial.position}</p>
-                </div>
-              </div>
+       {/* {testimonials */}
+      <section className="testimonials-section">
+  <div className="container">
+    <div className="section-header">
+      <span className="section-badge">TESTIMONIALS</span>
+      <h2 className="section-title">What Our <span className="text-lime">Clients Say</span></h2>
+      <p className="section-subtitle">Real feedback from our successful clients</p>
+    </div>
+
+    <div className="testimonials-grid">
+      {testimonials.map((testimonial, index) => (
+        <div className="testimonial-card" key={index} style={{ '--card-span': testimonial.span || 28 }}>
+          <FaQuoteLeft className="quote-icon" />
+          
+          <div className="testimonial-rating">
+            {[...Array(testimonial.rating)].map((_, i) => (
+              <FaStar key={i} className="star" />
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* ─── CTA TRANSFORMATION CARD ─── */}
-      <section className="cta-transform-section py-5">
-        <div className="container">
-          <div className="cta-card-glass text-center p-5">
-            <h2 className="cta-title">Ready to Transform Your Business?</h2>
-            <p className="cta-desc mb-4">Let's coordinate on your next digital requirements and design high-impact user interfaces.</p>
-            <button className="btn-accent-pill d-inline-flex align-items-center gap-2" onClick={redirectToContact}>
-              Contact Us Today <FaArrowRight />
-            </button>
+          <p className="testimonial-text">{testimonial.text}</p>
+          
+          <h4>{testimonial.name}</h4>
+          <p className="testimonial-position">{testimonial.position}</p>
+          
+          <div className="google-review-tag">
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" 
+              alt="Google G Logo" 
+            />
+            Posted on <span>Google Review</span>
           </div>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
-      {/* ─── FIXED SCROLL WIDGET ─── */}
-      <div className="scroll-indicator-container global-scroller-fixed" onClick={handleGlobalScrollDown} title="Scroll Down">
-        <div className="mouse-frame">
-          <div className="mouse-wheel"></div>
-          <div className="arrows-container">
-            <span className="arrow-down-chevron"></span>
-            <span className="arrow-down-chevron"></span>
-          </div>
+      {/* CTA Section */}
+      <section className="cta-section">
+  <div className="container">
+    <div className="cta-card">
+      <h2>Ready to Transform Your Business?</h2>
+      <p>Let's discuss how Slash Labs can help you achieve your digital goals</p>
+      <button className="btn-primary-lime" onClick={redirectToContact}>
+        Get Started Today <FaArrowRight />
+      </button>
+    </div>
+  </div>
+</section>
+
+      {/* Scroll Indicator */}
+      <div className="scroll-indicator" onClick={handleGlobalScrollDown}>
+        <div className="mouse">
+          <div className="wheel"></div>
+        </div>
+        <div className="arrows">
+          <span></span>
+          <span></span>
         </div>
       </div>
 
     </div>
+    </>
   );
 };
 

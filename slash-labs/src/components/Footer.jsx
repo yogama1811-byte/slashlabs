@@ -64,6 +64,11 @@ const NewFooter = ({
                 </a>
               </li>
               <li>
+                <a href="#" className="footer-nav-link" onClick={(e) => { e.preventDefault(); redirectToProducts(); }}>
+                  <FaChevronRight className="chevron-icon" /> Careers
+                </a>
+              </li>
+              <li>
                 <a href="#" className="footer-nav-link" onClick={(e) => { e.preventDefault(); redirectToContact(); }}>
                   <FaChevronRight className="chevron-icon" /> Contact
                 </a>
